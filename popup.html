@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Battery Full Alert</title>
+<style>
+:root{--bg:#071215;--card:rgba(255,255,255,0.02);--accent:#f59e0b;--accent-2:#fb923c;--muted:#bfae8a}
+.card{background: linear-gradient(180deg,var(--card), rgba(255,255,255,0.01)); padding:12px; border-radius:10px; box-shadow: 0 6px 16px rgba(2,6,23,0.55)}
+.compact-body{max-height:340px;overflow:auto}
+html,body{height:auto}
+body { border-radius: 10px; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin: 8px; min-width: 240px; max-width:360px; background: linear-gradient(180deg,#0b1410 0%, #07120f 100%); color: #fff8ea }
+.row { display: flex; align-items: center; gap: 8px; }
+.level { font-size: 26px; font-weight: 800; color:var(--accent) }
+.status { opacity: 0.9; color:var(--muted); font-size:12px }
+.bar { height: 6px; background: rgba(255,255,255,0.03); border-radius: 8px; overflow: hidden; margin:6px 0 }
+.fill { height: 100%; background: linear-gradient(90deg,var(--accent),var(--accent-2)); transition: width .25s ease }
+.meta { display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:var(--muted); font-size:13px }
+a { text-decoration: none; color: var(--accent-2); }
+button.linklike{background:transparent;border:0;color:var(--accent);padding:6px 8px;border-radius:6px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="row" style="border-radius: 10px;">
+<div class="level" id="level">--%</div>
+<div class="status" id="status">loading…</div>
+</div>
+<div class="bar" style="margin:10px 0;">
+<div class="fill" id="fill" style="width:0%"></div>
+</div>
+<div class="meta card">
+	<div>Threshold: <strong id="threshText">100%</strong></div>
+	<div><button class="linklike" id="openOptions">Options</button></div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

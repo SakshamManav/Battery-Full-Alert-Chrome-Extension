@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Battery Full Alert</title>
+  <style>
+    :root{--bg:#071215;--accent:#f59e0b;--accent-2:#fb923c;--muted:#bfae8a}
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:18px;text-align:center;background:linear-gradient(180deg,#0b1410,#07120f);color:#fff8ea}
+    .level{font-size:44px;font-weight:800;margin-bottom:8px;color:var(--accent)}
+    .msg{margin-bottom:10px;color:#f5e6cf}
+    .threshold{margin-bottom:12px;opacity:.95;color:#f5e6cf}
+    button{padding:8px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#2b1400;font-weight:800}
+  </style>
+</head>
+<body>
+  <div class="level" id="level">--%</div>
+  <div class="msg">Unplug your charger to preserve battery health.</div>
+  <div class="threshold" id="threshold" style="margin-bottom:8px;opacity:.9">Threshold: --%</div>
+  <div><button id="dismiss">Dismiss</button></div>
+  <audio id="ding" src="assets/chime.mp3" preload="auto"></audio>
+  <script src="alert.js"></script>
+</body>
+</html>
